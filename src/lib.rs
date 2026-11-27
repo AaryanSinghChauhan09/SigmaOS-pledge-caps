@@ -104,6 +104,16 @@ impl Pledge {
     pub fn cap_count(&self) -> usize {
         self.allowed.len()
     }
+
+    /// Irrevocably drop a capability (permitted even after freezing).
+    pub fn drop_cap(&mut self, cap: &Cap) -> bool {
+        self.allowed.remove(cap)
+    }
+
+    /// Return true if all capabilities in `self` are also allowed in `other`.
+    pub fn is_subset_of(&self, other: &Pledge) -> bool {
+        self.allowed.is_subset(&other.allowed)
+    }
 }
 
 #[cfg(test)]
@@ -172,3 +182,29 @@ mod tests {
         ));
     }
 }
+
+    // Arrange: pledge with FileRead, FileWrite; drop FileWrite
+    // Act: check FileWrite after drop
+    // Assert: CapabilityDenied
+    #[test]
+    fn test_drop_cap_removes_capability_aaa() {
+        let mut pledge = Pledge::with_caps([Cap::FileRead, Cap::FileWrite]);
+        pledge.freeze();
+        assert!(pledge.check(&Cap::FileWrite).is_ok());
+        pledge.drop_cap(&Cap::FileWrite);
+        assert_eq!(
+            pledge.check(&Cap::FileWrite),
+            Err(PledgeError::CapabilityDenied(Cap::FileWrite))
+        );
+    }
+
+    // Arrange: narrow pledge {FileRead} vs wide pledge {FileRead, NetOutbound}
+    // Act: is_subset_of
+    // Assert: narrow ⊆ wide, not vice versa
+    #[test]
+    fn test_is_subset_of_pledge_aaa() {
+        let narrow = Pledge::with_caps([Cap::FileRead]);
+        let wide   = Pledge::with_caps([Cap::FileRead, Cap::NetOutbound]);
+        assert!(narrow.is_subset_of(&wide));
+        assert!(!wide.is_subset_of(&narrow));
+    }
