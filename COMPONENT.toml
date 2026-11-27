@@ -1,0 +1,8 @@
+[component]
+name = "pledge-caps"
+version = "0.1.0"
+category = "security"
+description = "Declarative capability-based privilege reduction"
+maintainer = "AaryanSinghChauhan09"
+license = "GPL-3.0-or-later"
+rolling = true
