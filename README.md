@@ -22,13 +22,15 @@ expressed as a pure SigmaOS-native API with no foreign distro identity.
 
 ## Usage
 
-```rust
-use sigmaos_pledge_caps::{Pledge, Cap};
-
-let mut pledge = Pledge::with_caps([Cap::FileRead, Cap::NetOutbound]);
-pledge.freeze();
-pledge.check(&Cap::FileRead)?;   // ok
-pledge.check(&Cap::Exec)?;       // CapabilityDenied
+```sh
+usage: sigma-pledge <command> [args]
+commands:
+  allow <cap> [cap...]     grant capabilities (fails if frozen)
+  drop <cap>               revoke a capability (fails if frozen)
+  check <cap>              verify a capability is held
+  freeze                   irreversibly freeze the pledge
+  status                   frozen state, cap count, state path
+  caps                     list all capability names
 ```
 
 ## See Also
