@@ -151,10 +151,7 @@ mod tests {
     #[test]
     fn test_check_before_freeze_returns_not_frozen_aaa() {
         let pledge = Pledge::with_caps([Cap::FileRead, Cap::NetOutbound]);
-        assert_eq!(
-            pledge.check(&Cap::FileRead),
-            Err(PledgeError::NotFrozen)
-        );
+        assert_eq!(pledge.check(&Cap::FileRead), Err(PledgeError::NotFrozen));
     }
 
     // Arrange: pledge with multiple caps
@@ -183,28 +180,28 @@ mod tests {
     }
 }
 
-    // Arrange: pledge with FileRead, FileWrite; drop FileWrite
-    // Act: check FileWrite after drop
-    // Assert: CapabilityDenied
-    #[test]
-    fn test_drop_cap_removes_capability_aaa() {
-        let mut pledge = Pledge::with_caps([Cap::FileRead, Cap::FileWrite]);
-        pledge.freeze();
-        assert!(pledge.check(&Cap::FileWrite).is_ok());
-        pledge.drop_cap(&Cap::FileWrite);
-        assert_eq!(
-            pledge.check(&Cap::FileWrite),
-            Err(PledgeError::CapabilityDenied(Cap::FileWrite))
-        );
-    }
+// Arrange: pledge with FileRead, FileWrite; drop FileWrite
+// Act: check FileWrite after drop
+// Assert: CapabilityDenied
+#[test]
+fn test_drop_cap_removes_capability_aaa() {
+    let mut pledge = Pledge::with_caps([Cap::FileRead, Cap::FileWrite]);
+    pledge.freeze();
+    assert!(pledge.check(&Cap::FileWrite).is_ok());
+    pledge.drop_cap(&Cap::FileWrite);
+    assert_eq!(
+        pledge.check(&Cap::FileWrite),
+        Err(PledgeError::CapabilityDenied(Cap::FileWrite))
+    );
+}
 
-    // Arrange: narrow pledge {FileRead} vs wide pledge {FileRead, NetOutbound}
-    // Act: is_subset_of
-    // Assert: narrow ⊆ wide, not vice versa
-    #[test]
-    fn test_is_subset_of_pledge_aaa() {
-        let narrow = Pledge::with_caps([Cap::FileRead]);
-        let wide   = Pledge::with_caps([Cap::FileRead, Cap::NetOutbound]);
-        assert!(narrow.is_subset_of(&wide));
-        assert!(!wide.is_subset_of(&narrow));
-    }
+// Arrange: narrow pledge {FileRead} vs wide pledge {FileRead, NetOutbound}
+// Act: is_subset_of
+// Assert: narrow ⊆ wide, not vice versa
+#[test]
+fn test_is_subset_of_pledge_aaa() {
+    let narrow = Pledge::with_caps([Cap::FileRead]);
+    let wide = Pledge::with_caps([Cap::FileRead, Cap::NetOutbound]);
+    assert!(narrow.is_subset_of(&wide));
+    assert!(!wide.is_subset_of(&narrow));
+}

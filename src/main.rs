@@ -26,7 +26,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -52,7 +54,8 @@ fn save(p: &Pledge) -> Result<(), String> {
 }
 
 fn parse_cap(s: &str) -> Result<Cap, String> {
-    CAPS.iter().find(|(n, _)| *n == s.to_lowercase())
+    CAPS.iter()
+        .find(|(n, _)| *n == s.to_lowercase())
         .map(|(_, c)| c.clone())
         .ok_or_else(|| format!("unknown capability '{s}'"))
 }
@@ -95,7 +98,10 @@ fn main() {
                     save(&pledge)?;
                     println!("dropped {}", args[1]);
                 } else {
-                    return Err(format!("capability '{}' not held or pledge frozen", args[1]));
+                    return Err(format!(
+                        "capability '{}' not held or pledge frozen",
+                        args[1]
+                    ));
                 }
             }
             "check" => {
