@@ -1,6 +1,6 @@
 ---
 name: sigmaos-pledge-caps-maintenance
-description: Maintain SigmaOS-pledge-caps (system): Declarative capability-based privilege reduction
+description: "Maintain SigmaOS-pledge-caps (system): Declarative capability-based privilege reduction"
 ---
 
 # SigmaOS-pledge-caps Maintenance & Parity Skill
