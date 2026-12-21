@@ -6,3 +6,6 @@ description = "Declarative capability-based privilege reduction"
 maintainer = "AaryanSinghChauhan09"
 license = "GPL-3.0-or-later"
 rolling = true
+
+[maturity]
+status = "implemented"
