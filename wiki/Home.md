@@ -4,7 +4,7 @@ Declarative capability-based privilege reduction
 
 ## Overview
 
-`SigmaOS-pledge-caps` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-pledge-caps` — Declarative capability-based privilege reduction. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
