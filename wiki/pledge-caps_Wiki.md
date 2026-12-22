@@ -6,7 +6,7 @@ Declarative capability-based privilege reduction
 
 SigmaOS-pledge-caps is a SigmaOS component. **Category:** security
 
-**Provides:** (none declared)
+**Provides:** `sigma-pledge`, `sigmaos-pledge-caps`
 
 **Depends on:** (none)
 
