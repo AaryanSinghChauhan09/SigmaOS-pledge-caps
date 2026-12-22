@@ -35,6 +35,6 @@ commands:
 
 ## See Also
 
-- [SigmaOS-jails](https://github.com/AaryanSinghChauhan09/SigmaOS-jails)
-- [SigmaOS-pf-firewall](https://github.com/AaryanSinghChauhan09/SigmaOS-pf-firewall)
-- [SigmaOS-atomic-root](https://github.com/AaryanSinghChauhan09/SigmaOS-atomic-root)
+- [SigmaOS-jails](https://github.com/AaryanSinghChauhan09/SigmaOS-jails) — SigmaOS Jails — lightweight process, filesystem, and capability isolation
+- [SigmaOS-pf-firewall](https://github.com/AaryanSinghChauhan09/SigmaOS-pf-firewall) — SigmaOS PF Firewall — declarative stateful packet filter and default-deny network policy engine
+- [SigmaOS-atomic-root](https://github.com/AaryanSinghChauhan09/SigmaOS-atomic-root) — Immutable root filesystem with A/B boot slot management
