@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-pledge-caps"
 version = "0.1.0"
-category = "security"
+category = "Security"
 description = "Declarative capability-based privilege reduction"
 maintainer = "AaryanSinghChauhan09"
 language = "rust"
