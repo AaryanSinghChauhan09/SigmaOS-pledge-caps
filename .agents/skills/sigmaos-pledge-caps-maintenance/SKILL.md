@@ -20,7 +20,7 @@ Use this skill whenever modifying `SigmaOS-pledge-caps` code, tests, manifests, 
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Not declared in COMPONENT.toml |
-| **Provides** | None declared |
+| **Provides** | "sigma-pledge", "sigmaos-pledge-caps" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
